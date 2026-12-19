@@ -24,7 +24,7 @@ tower-http = { version = "0.6", features = ["fs", "cors", "set-header", "timeout
 tracing = { workspace = true }
 chrono = { workspace = true }
 uuid = { workspace = true }
-sha2 = "0.10"
+sha2 = "0.11"
 
 [dev-dependencies]
 tempfile = { workspace = true }
