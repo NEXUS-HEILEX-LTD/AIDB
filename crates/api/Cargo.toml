@@ -1,0 +1,32 @@
+[package]
+name = "aidb-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+aidb-core = { path = "../core" }
+aidb-memory = { path = "../memory" }
+aidb-query = { path = "../query" }
+aidb-policy = { path = "../policy" }
+# Embeds memories and search queries when a provider is configured
+aidb-embedding = { path = "../embedding" }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true, features = ["limit"] }
+tower-http = { version = "0.6", features = ["fs", "cors", "set-header", "timeout"] }
+tracing = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = { workspace = true }
+bytes = { workspace = true }
+futures-util = { version = "0.3", default-features = false }

@@ -1,0 +1,26 @@
+[package]
+name = "aidb-query"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+aidb-core = { path = "../core" }
+aidb-storage = { path = "../storage" }
+aidb-vector = { path = "../vector" }
+aidb-memory = { path = "../memory" }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+regex = "1.10"
+uuid = { workspace = true }
+# Timestamps in WHERE created_at > '2026-01-01T00:00:00Z'
+chrono = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+serde_json = { workspace = true }

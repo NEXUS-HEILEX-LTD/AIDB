@@ -1,0 +1,39 @@
+[package]
+name = "aidb-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "aidb"
+path = "src/main.rs"
+
+[dependencies]
+aidb-core = { path = "../core" }
+aidb-storage = { path = "../storage" }
+aidb-vector = { path = "../vector" }
+aidb-memory = { path = "../memory" }
+aidb-policy = { path = "../policy" }
+aidb-query = { path = "../query" }
+aidb-api = { path = "../api" }
+# `aidb repair` also repairs the MCP server's store
+aidb-mcp = { path = "../mcp" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { version = "4.4", features = ["derive"] }
+axum = { workspace = true }
+hyper = { workspace = true }
+hyper-util = { workspace = true, features = ["server-auto", "server-graceful"] }
+tower = { workspace = true }
+tokio-rustls = { workspace = true }
+rustls-pemfile = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

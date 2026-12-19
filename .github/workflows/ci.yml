@@ -1,0 +1,70 @@
+# Checks pushes to main and every pull request: formatting, lints and tests for the Rust
+# workspace, lint and build for the admin UI.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # librocksdb-sys 0.16 bundles RocksDB 8.10, whose headers use uint64_t without
+      # including <cstdint>. GCC 13+ on ubuntu-latest no longer pulls it in through
+      # other headers, so the bundled build fails. Force-include it until the rocksdb
+      # crate is upgraded to a release that bundles RocksDB 9.x.
+      CXXFLAGS: -include cstdint
+    steps:
+      - uses: actions/checkout@v7
+
+      # librocksdb-sys builds RocksDB from source and needs clang (preinstalled on
+      # ubuntu-latest) for bindgen
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+  frontend:
+    name: Admin UI (lint, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

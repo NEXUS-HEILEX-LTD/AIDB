@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in AIDB does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem.
+
+        **Do not report security vulnerabilities here.** Use the private form described in the
+        [security policy](https://github.com/NEXUS-HEILEX-LTD/AIDB/security/policy) instead.
+
+        Remove tokens, API keys and private memory contents from anything you paste.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - REST API / server (aidb)
+        - MCP server (aidb-mcp)
+        - Storage, WAL, backup or restore
+        - Query language (MemQL)
+        - Admin web UI
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands, HTTP requests or a minimal test case.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "0.1.0, or a commit hash"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, `rustc --version`, and for UI problems the browser and Node.js version.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      render: text

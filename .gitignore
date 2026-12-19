@@ -1,0 +1,44 @@
+# Build artifacts
+/target/
+/data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test artifacts
+test_certs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+
+# Local data, secrets and environment files. Never commit these.
+.aidb/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.token
+*.backup
+*.pre-restore-*
+
+# Local AI-assistant settings
+.claude/settings.local.json
+CLAUDE.local.md
