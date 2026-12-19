@@ -49,7 +49,7 @@ rocksdb = "0.22"
 bytes = "1.5"
 
 # Networking
-tower = { version = "0.4", features = ["util"] }
+tower = { version = "0.5", features = ["util"] }
 axum = "0.7"
 hyper = "1.0"
 hyper-util = { version = "0.1", features = ["tokio", "server", "http1", "http2", "service"] }
